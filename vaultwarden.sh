@@ -49,7 +49,7 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
 source "$HOME/.cargo/env"
 
 # Checkout the branch/tag we need to build
-git fetch origin && git checkout 1.37.5
+git fetch origin && git checkout 1.38.0
 
 # Compile Vaultwarden
 echo "🏗️ Starting cargo build (sqlite, release) inside $TARGET_REF..."
