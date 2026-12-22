@@ -1,0 +1,3 @@
+[submodule "tranquil-pds"]
+	path = tranquil-pds
+	url = https://tangled.org/tranquil.farm/tranquil-pds
