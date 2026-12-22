@@ -62,12 +62,7 @@ echo "🏷️ Checking out tranquil-pds release tag..."
 git fetch origin --tags
 git checkout v0.10.0 2>/dev/null || git checkout 0.10.0
 
-# 1. Compile tranquil-pds backend
-echo "🏗️ Starting cargo build inside $TARGET_REF..."
-echo "⏳ This may take a while..."
-SQLX_OFFLINE=true cargo build --release -p tranquil-server
-
-# 2. Build tranquil-pds frontend
+# 1. Build tranquil-pds frontend
 if [ ! -d "frontend" ]; then
     echo "❌ ERROR: frontend/ directory not found!"
     exit 1
@@ -87,6 +82,11 @@ else
     npm run build
 fi
 popd > /dev/null
+
+# 2. Compile tranquil-pds backend
+echo "🏗️ Starting cargo build inside $TARGET_REF..."
+echo "⏳ This may take a while..."
+SQLX_OFFLINE=true cargo build --release -p tranquil-server
 
 # Process the Outputs
 echo "✅ Builds completed! Moving artifacts to output folder..."
