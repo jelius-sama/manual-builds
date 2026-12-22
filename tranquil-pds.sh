@@ -9,7 +9,15 @@ echo "======================================================"
 
 # Install System Dependencies (including Node.js for the frontend)
 echo "🛠️ Installing AL2023 OS dependencies..."
-dnf install -y gcc openssl-devel tar gzip git pkgconfig nodejs npm
+dnf install -y gcc openssl-devel tar gzip git pkgconfig nodejs npm unzip
+
+PROTOC_VER="29.3"
+ARCH=$(uname -m)
+[ "$ARCH" = "aarch64" ] && PROTOC_ARCH="aarch_64" || PROTOC_ARCH="x86_64"
+
+curl -sSL "https://github.com/protocolbuffers/protobuf/releases/download/v${PROTOC_VER}/protoc-${PROTOC_VER}-linux-${PROTOC_ARCH}.zip" -o /tmp/protoc.zip
+unzip -q /tmp/protoc.zip -d /usr/local bin/protoc 'include/*'
+rm /tmp/protoc.zip
 
 # Verify the payload environment variable exists
 if [ -z "${TARGET_REF:-}" ]; then
