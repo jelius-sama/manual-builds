@@ -9,7 +9,8 @@ echo "======================================================"
 
 # Install System Dependencies (including Node.js for the frontend)
 echo "🛠️ Installing AL2023 OS dependencies..."
-dnf install -y gcc openssl-devel tar gzip git pkgconfig nodejs npm unzip
+dnf install -y gcc openssl-devel tar gzip git pkgconfig nodejs24 nodejs24-npm unzip
+alternatives --set node /usr/bin/node-24
 
 PROTOC_VER="29.3"
 ARCH=$(uname -m)
